@@ -6,7 +6,7 @@ K=[i//4 for i in range(32)]
 L=[(i%4)*2+K[i]%2 for i in range(32)]
 N=[F[L[i]]+str(K[i]+1) for i in range(32)]
 M=[100+6*K[i]+(4 if 2<=L[i]<=5 else 0)+(10 if K[i]==0 else 0) for i in range(32)]
-G=[182-abs(2*L[i]-7)-abs(2*K[i]-7) for i in range(32)]
+G=[182-2*abs(2*L[i]-7)-2*abs(2*K[i]-7) for i in range(32)]
 V=[[0]*32,M,G,[-x for x in M[::-1]],[-x for x in G[::-1]]]
 T={}
 C=[0]
