@@ -89,7 +89,7 @@ def h(b,d):
  m=g(b,d)
  if len(m)==1:return m[0]
  m.sort(key=lambda q:(-len(q[1]),q[0][-1] in(28,29,30,31,0,1,2,3)))
- B=None;C[0]=0
+ B=None;C[0]=0;T.clear()
  for e in range(1,11):
   try:
    r=None;u=-100000;a=-100000
@@ -110,7 +110,7 @@ while True:
  a=P("/game",{})
  if a["status"]=="done":break
  while a["status"]=="your_move":
-  b,d=Q(a["position"]);m=h(b,d)
-  a=P("/move",{"game":a["game"],"move":"".join(N[x] for x in m[0])})
+  b,d=Q(a["position"]);m=h(b,d);u="".join(N[x] for x in m[0])
+  a=P("/move",{"game":a["game"],"move":u if u in a["legal_moves"] else a["legal_moves"][0]})
  print(f"game {a['game']}: {a['outcome']} by {a['reason']}",file=s.stderr)
 print(f"done: {a.get('wins')} won, {a.get('draws')} drawn, {a.get('losses')} lost",file=s.stderr)
